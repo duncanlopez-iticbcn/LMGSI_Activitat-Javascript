@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+
+input[type=submit]  {
+  background-color: #04AA6D;
+  color: white;
+}
+
+.container {
+  background-color: #f1f1f1;
+  padding: 20px;
+}
+
+#message_nom {
+  display:block;
+  background: #f1f1f1;
+  color: #000;
+  position: relative;
+  padding: 10px 10px 10px 50px;
+  margin-top: 5px;
+}
+
+#message_nom p {
+  padding: 5px 25px;
+  font-size: 18px;
+}
+
+#message_passwd {
+  display:block;
+  background: #f1f1f1;
+  color: #000;
+  position: relative;
+  padding: 10px 10px 10px 50px;
+  margin-top: 5px;
+}
+
+#message_passwd p {
+  padding: 5px 25px;
+  font-size: 18px;
+}
+
+.valid {
+  color: green;
+}
+
+.valid:before {
+  position: relative;
+  left: -20px;
+  content: "✔";
+}
+
+.invalid {
+  color: red;
+}
+
+.invalid:before {
+  position: relative;
+  left: -20px;
+  content: "✖";
+}
+</style>
+</head>
+
+<body>
+
+<h3>Validació contrasenya</h3>
+
+
+<form action="pelicules.html">
+  <div class="container">
+        <label for="usrname">Nom</label><br>
+        <input type="text" id="usrname" name="usrname" title="Ha de tenir una @" required required><br><br>
+
+        <label for="psw">Contrasenya</label><br>
+        <input type="password" id="psw" name="psw" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}" title="Ha de tenir una minúscula, una majúscula, un número i almenys vuit caràcters" required>
+        <br><br>
+        <input type="checkbox" id="mostrar" onclick="mostrarContrasenya()">Mostrar contrasenya
+  </div>      
+
+
+
+  <div id="message_nom">
+      <h3>El nom ha de tenir:</h3>
+      <p id="arroba" class="invalid">Una @</p>    
+  </div>
+
+  <div id="message_passwd">
+      <h3>La contrasenya ha de tenir:</h3>
+      <p id="letter" class="invalid">Una lletra <b>minúscula</b></p>
+      <p id="capital" class="invalid">Una lletra <b>majúscula</b></p>
+      <p id="number" class="invalid">Un <b>número</b></p>
+      <p id="length" class="invalid">Mínim <b>8 caràcters</b></p>
+  </div>
+  
+  <br><br><input type="submit" value="Enviar" id="botonSubmit">
+</form>
+
+
+
+<script>
+/////////////////////// Fiqueu el vostre codi aquí ////////////////////////
+
+// Función para mostrar la contraseña
+function mostrarContrasenya() {
+  var x = document.getElementById("psw");
+  if (x.type === "password") {
+    x.type = "text";
+  } else {
+    x.type = "password";
+  }
+}
+
+// Función para validar el nombre de usuario
+function validarNombre() {
+  var usrname = document.getElementById("usrname").value;
+  if (usrname.includes("@")) {
+    document.getElementById("arroba").classList.remove("invalid");
+    document.getElementById("arroba").classList.add("valid");
+  } else {
+    document.getElementById("arroba").classList.remove("valid");
+    document.getElementById("arroba").classList.add("invalid");
+  }
+}
+
+// Función para validar la contraseña
+function validarContrasenya() {
+  var psw = document.getElementById("psw").value;
+  var letter = document.getElementById("letter");
+  var capital = document.getElementById("capital");
+  var number = document.getElementById("number");
+  var length = document.getElementById("length");
+
+  if (psw.length >= 8) {
+    length.classList.remove("invalid");
+    length.classList.add("valid");
+  } else {
+    length.classList.remove("valid");
+    length.classList.add("invalid");
+  }
+
+  if (/[a-z]/.test(psw)) {
+    letter.classList.remove("invalid");
+    letter.classList.add("valid");
+  } else {
+    letter.classList.remove("valid");
+    letter.classList.add("invalid");
+  }
+
+  if (/[A-Z]/.test(psw)) {
+    capital.classList.remove("invalid");
+    capital.classList.add("valid");
+  } else {
+    capital.classList.remove("valid");
+    capital.classList.add("invalid");
+  }
+
+  if (/\d/.test(psw)) {
+    number.classList.remove("invalid");
+    number.classList.add("valid");
+  } else {
+    number.classList.remove("valid");
+    number.classList.add("invalid");
+  }
+
+  if (psw.length >= 8 && /[a-z]/.test(psw) && /[A-Z]/.test(psw) && /\d/.test(psw)) {
+    document.getElementById("botonSubmit").style.display = "block";
+  } else {
+    document.getElementById("botonSubmit").style.display = "none";
+  }
+}
+
+// Función para mostrar el botón de submit
+function mostrarBotonSubmit() {
+  var usrname = document.getElementById("usrname").value;
+  var psw = document.getElementById("psw").value;
+  if (usrname.includes("@") && psw.length >= 8 && /[a-z]/.test(psw) && /[A-Z]/.test(psw) && /\d/.test(psw)) {
+    document.getElementById("botonSubmit").style.display = "block";
+  } else {
+    document.getElementById("botonSubmit").style.display = "none";
+  }
+}
+
+// Eventos para las funciones
+document.getElementById("usrname").addEventListener("input", validarNombre);
+document.getElementById("psw").addEventListener("input", validarContrasenya);
+document.getElementById("botonSubmit").addEventListener("click", mostrarBotonSubmit);
+
+///////////////////////////////////////////////////////////////////////////
+</script>
+
+</body>
+</html>
